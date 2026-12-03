@@ -1,0 +1,55 @@
+{
+  "name": "aerolab-3d",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "cfd:up": "sh scripts/openfoam-local.sh up",
+    "cfd:stop": "sh scripts/openfoam-local.sh stop",
+    "cfd:verify": "sh scripts/openfoam-local.sh verify",
+    "cfd:logs": "sh scripts/openfoam-local.sh logs",
+    "demo": "node examples/run-tunnel.ts",
+    "test": "node --test packages/physics/test/*.test.ts packages/contracts/test/*.test.ts apps/web/test/*.test.ts",
+    "typecheck": "tsc --noEmit && tsc -p apps/web/tsconfig.json",
+    "dev": "vite --host 127.0.0.1",
+    "build": "pnpm typecheck && vite build",
+    "preview": "vite preview --host 127.0.0.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.0",
+    "@types/node": "24.10.1",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@types/three": "~0.182.0",
+    "@types/ws": "^8.18.2",
+    "@vitejs/plugin-react": "^5.1.0",
+    "tailwindcss": "^4.1.0",
+    "typescript": "5.9.3",
+    "vite": "^7.2.0",
+    "ws": "^8.23.1"
+  },
+  "dependencies": {
+    "@fontsource/barlow-condensed": "^5.2.0",
+    "@fontsource/ibm-plex-mono": "^5.2.0",
+    "@react-three/drei": "^10.7.0",
+    "@react-three/fiber": "^9.4.0",
+    "@react-three/postprocessing": "^3.2.2",
+    "echarts": "^6.1.0",
+    "lucide-react": "^0.554.0",
+    "postprocessing": "^6.39.6",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "three": "~0.182.0"
+  },
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "^24.11.0",
+      "onFail": "download"
+    }
+  }
+}

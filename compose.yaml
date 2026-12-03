@@ -1,0 +1,19 @@
+name: aerolab
+services:
+  openfoam:
+    image: aerolab-openfoam:local
+    build: ./services/openfoam
+    ports:
+      - "127.0.0.1:8042:8042"
+    volumes:
+      - cases:/data
+    restart: unless-stopped
+    init: true
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8042/api/v1/health', timeout=3)"]
+      interval: 10s
+      timeout: 4s
+      retries: 4
+volumes:
+  cases:
+    name: aerolab-cases
